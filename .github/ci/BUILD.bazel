@@ -6,6 +6,21 @@ gazelle_binary(
 )
 
 platform(
+    name = "buildbuddy_linux_x86_64",
+    constraint_values = [
+        "@platforms//cpu:x86_64",
+        "@platforms//os:linux",
+    ],
+    exec_properties = {
+        "Arch": "amd64",
+        "OSFamily": "Linux",
+        "container-image": "docker://gcr.io/flame-public/rbe-ubuntu22-04:latest",
+        "dockerNetwork": "off",
+    },
+    visibility = ["//visibility:public"],
+)
+
+platform(
     name = "linux-amd64",
     constraint_values = ["@platforms//cpu:x86_64", "@platforms//os:linux"],
 )
@@ -18,4 +33,20 @@ platform(
 platform(
     name = "windows-amd64",
     constraint_values = ["@platforms//cpu:x86_64", "@platforms//os:windows"],
+)
+
+# Archive on the Linux executor, including for Darwin and Windows targets.
+genrule(
+    name = "smoke_archive",
+    testonly = True,
+    srcs = [
+        ":gazelle",
+        "//css:css_test",
+    ],
+    outs = ["smoke.tar.gz"],
+    cmd = "mkdir -p $(@D)/smoke && " + select({
+        "@platforms//os:windows": "cp $(location :gazelle) $(@D)/smoke/gazelle.exe && cp $(location //css:css_test) $(@D)/smoke/unit-test.exe && ",
+        "//conditions:default": "cp $(location :gazelle) $(@D)/smoke/gazelle && cp $(location //css:css_test) $(@D)/smoke/unit-test && ",
+    }) + "tar -czf $@ -C $(@D)/smoke .",
+    tags = ["manual"],
 )
