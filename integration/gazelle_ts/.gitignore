@@ -1,2 +1,4 @@
 MODULE.bazel.lock
 bazel-*
+bazel-remote-grpc.log
+execution_log.binpb.zst

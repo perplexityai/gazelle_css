@@ -6,3 +6,5 @@ coverage.out
 
 # Buildkite test reports and temporary consumers.
 .ci-artifacts/
+bazel-remote-grpc.log
+execution_log.binpb.zst

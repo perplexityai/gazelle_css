@@ -28,3 +28,18 @@ gazelle_generation_test(
     gazelle_timeout_seconds = 60,
     test_data = glob(["testdata/**"]),
 )
+
+platform(
+    name = "buildbuddy_linux_x86_64_gnu",
+    constraint_values = [
+        "@platforms//cpu:x86_64",
+        "@platforms//os:linux",
+        "@llvm//constraints/libc:gnu.2.28",
+    ],
+    exec_properties = {
+        "Arch": "amd64",
+        "OSFamily": "Linux",
+        "container-image": "docker://gcr.io/flame-public/rbe-ubuntu22-04:latest",
+        "dockerNetwork": "off",
+    },
+)

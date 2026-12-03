@@ -36,6 +36,7 @@ go_test(
         "language_test.go",
     ],
     embed = [":css"],
+    visibility = ["//.github/ci:__pkg__"],
     deps = [
         "@gazelle//config",
         "@gazelle//language",
